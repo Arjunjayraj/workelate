@@ -145,6 +145,14 @@ color:white;padding:12px 17px;border-radius:9px;font-size:12px;display:none;z-in
     <div class="stat"><div class="stat-label">PENDING APPROVALS</div><div class="stat-value" id="pending">—</div><div class="stat-note">Not fully cleared</div></div>
     <div class="stat"><div class="stat-label">OPEN FOLLOW-UPS</div><div class="stat-value" id="open">—</div><div class="stat-note">Awaiting a qualifying receipt</div></div>
   </div>
+  <div class="panel" style="margin:18px 0">
+    <div class="panel-head">
+      <h2>⏱ Urgent deadlines</h2>
+      <span class="status">Live countdown</span>
+    </div>
+    <p class="notice">Upcoming renewal cutoffs, follow-up deadlines and reminders. Times are shown in IST.</p>
+    <div id="deadlineList"></div>
+  </div>
   <div class="grid2">
     <div class="panel"><div class="panel-head"><h2>Recent renewal cases</h2><button class="btn" onclick="navigate('register')">View register →</button></div>
       <div class="table-wrap"><table><thead><tr><th>CASE</th><th>LOT</th><th>INCREASE</th><th>NEXT ACTION</th></tr></thead><tbody id="recentRows"></tbody></table></div>
@@ -196,12 +204,42 @@ color:white;padding:12px 17px;border-radius:9px;font-size:12px;display:none;z-in
 </section>
 
 <section class="page" id="gemini">
-  <div class="panel"><div class="panel-head"><h2>✧ Gemini renewal intelligence</h2><span class="status">AI assistant</span></div>
-  <p>Generate an operational explanation for the selected case. AI output is advisory and does not approve or send anything.</p>
-  <div class="detail" style="margin:18px 0"><label>SELECTED CASE</label><strong id="geminiCase">No case selected</strong></div>
-  <button class="btn primary" id="geminiButton" onclick="askGemini()">✧ Analyse selected case</button>
-  <div id="geminiOutput" style="margin-top:18px"></div>
-  <p class="notice">Gemini requires GEMINI_API_KEY to be configured in the server environment. Generated text must be reviewed by an authorised person.</p></div>
+  <div class="panel">
+    <div class="panel-head">
+      <h2>✧ Gemini Intelligence</h2>
+      <span class="status">Conversational AI</span>
+    </div>
+    <p>Chat with Gemini about renewal operations and the currently selected case.</p>
+
+    <div class="detail" style="margin:16px 0">
+      <label>SELECTED CASE CONTEXT</label>
+      <strong id="geminiCase">No case selected</strong>
+    </div>
+
+    <div id="chatMessages" style="height:390px;overflow-y:auto;padding:16px;background:#F2F6F0;border:1px solid #DFE8DC;border-radius:12px;display:flex;flex-direction:column;gap:12px">
+      <div style="background:white;padding:14px;border-radius:12px;max-width:85%;align-self:flex-start">
+        <strong>✧ Gemini</strong>
+        <p style="margin:7px 0 0">Hello! I'm your WorkElate renewal assistant. Select a case and ask me about its pricing, approvals, follow-ups or next actions.</p>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">
+      <button class="btn" onclick="sendSuggested('Explain the selected renewal case.')">Explain this case</button>
+      <button class="btn" onclick="sendSuggested('Explain the price increase and annual cost.')">Price analysis</button>
+      <button class="btn" onclick="sendSuggested('What approvals are pending?')">Pending approvals</button>
+      <button class="btn" onclick="sendSuggested('What should happen next?')">Next action</button>
+    </div>
+
+    <div style="display:flex;gap:10px;align-items:flex-end">
+      <textarea id="chatInput" rows="2" placeholder="Message Gemini about this renewal..." style="flex:1;resize:vertical;min-height:48px;padding:12px;border:1px solid #DFE8DC;border-radius:10px;font:inherit"></textarea>
+      <button class="btn primary" id="chatSend" onclick="sendGeminiMessage()">Send ↑</button>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+      <p class="notice">AI responses are advisory. Verify source records and obtain authorised approval before taking action.</p>
+      <button class="btn" onclick="clearGeminiChat()">Clear chat</button>
+    </div>
+  </div>
 </section>
 </main>
 </div>
@@ -243,9 +281,61 @@ function render(){
  $("caseList").innerHTML=cases.map(c=>`<div class="case-item ${selectedId===c.q?"selected":""}" onclick="selectCase('${esc(c.q)}')"><strong>${esc(c.q)}</strong><small>${esc(c.agreement?.lot)} · ${money(c.price?.increase)} increase</small><small>${esc(c.next?.action)}</small></div>`).join("");
  const actions={},states={};
  cases.forEach(c=>{let a=c.next?.action||"Unknown",s=c.followup?.state||"Unknown";actions[a]=(actions[a]||0)+1;states[s]=(states[s]||0)+1});
+ renderDeadlines();
  $("snapshot").innerHTML=`<div class="detail-grid"><div class="detail"><label>REQUEST HOLD</label><strong>${actions.request_hold||0}</strong></div><div class="detail"><label>REVIEW PRICE</label><strong>${actions.review_price||0}</strong></div><div class="detail"><label>ESCALATE</label><strong>${actions.escalate||0}</strong></div><div class="detail"><label>PAUSE CONTACT</label><strong>${actions.pause_contact||0}</strong></div></div>`;
  bars("actionBars",actions);bars("followBars",states);
 }
+
+function renderDeadlines(){
+ const now = Date.now();
+ const entries = [];
+
+ cases.forEach(c => {
+   const cutoff = c.agreement?.cutoff;
+   const due = c.followup?.due;
+   const ring = c.next?.ring;
+
+   [
+     ["Renewal cutoff", cutoff, "agreement"],
+     ["Follow-up due", due, "followup"],
+     ["Next reminder", ring, "reminder"]
+   ].forEach(([label, value, kind]) => {
+     if (!value) return;
+     const time = new Date(value).getTime();
+     if (!Number.isFinite(time)) return;
+     entries.push({id:c.q, lot:c.agreement?.lot, label, value, time, kind});
+   });
+ });
+
+ entries.sort((a,b)=>a.time-b.time);
+ const upcoming = entries.filter(x=>x.time >= now).slice(0,8);
+
+ if (!upcoming.length) {
+   $("deadlineList").innerHTML = '<p class="empty">No upcoming deadlines found in the available records.</p>';
+   return;
+ }
+
+ $("deadlineList").innerHTML = upcoming.map(x=>{
+   const diff = x.time-now;
+   const hours = Math.floor(diff/3600000);
+   const days = Math.floor(hours/24);
+   const remainingHours = hours%24;
+   const countdown = days>0 ? `${days}d ${remainingHours}h remaining` :
+     hours>0 ? `${hours}h remaining` :
+     `${Math.max(1,Math.floor(diff/60000))}m remaining`;
+
+   return `<div class="detail" style="margin:9px 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;cursor:pointer" onclick="selectCase('${esc(x.id)}')">
+     <div>
+       <label>${esc(x.label)}</label>
+       <strong>${esc(x.id)}</strong>
+       <p style="margin:5px 0">${esc(x.lot||"Lot unavailable")}</p>
+       <small>${new Date(x.time).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:true})} IST</small>
+     </div>
+     <div style="text-align:right"><strong>${esc(countdown)}</strong><p style="margin:5px 0">${esc(x.kind)}</p></div>
+   </div>`;
+ }).join("");
+}
+
 function bars(id,obj){
  let max=Math.max(1,...Object.values(obj));
  $(id).innerHTML=Object.entries(obj).map(([k,v])=>`<div class="bar-row"><span>${esc(k)}</span><div class="bar"><span style="width:${v/max*100}%"></span></div><b>${v}</b></div>`).join("")||'<p>No data</p>';
@@ -294,17 +384,95 @@ async function loadData(){
   cases=await r.json();render();toast("Renewal data refreshed");
  }catch(e){toast(e.message)}
 }
-async function askGemini(){
- if(!selectedCase){toast("Select a case first");return}
- const b=$("geminiButton");b.disabled=true;b.textContent="Analysing...";
- $("geminiOutput").innerHTML="<p>Waiting for Gemini...</p>";
- try{
-  const r=await fetch("/api/gemini",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(selectedCase)});
-  const data=await r.json();if(!r.ok)throw Error(data.error+(data.details?": "+data.details:""));
-  $("geminiOutput").innerHTML="<pre>"+esc(data.text)+"</pre>";
- }catch(e){$("geminiOutput").innerHTML="<div class='detail'><strong>Gemini unavailable</strong><p>"+esc(e.message)+"</p></div>"}
- finally{b.disabled=false;b.textContent="✧ Analyse selected case"}
+let geminiMessages = [];
+
+function addChatBubble(role, message) {
+ const box = document.createElement("div");
+ const isUser = role === "user";
+ box.style.cssText = "max-width:85%;padding:13px 15px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;" +
+   (isUser
+    ? "align-self:flex-end;background:#344B3D;color:white;"
+    : "align-self:flex-start;background:white;color:#26352D;border:1px solid #DFE8DC;");
+ const heading = document.createElement("strong");
+ heading.textContent = isUser ? "You" : "✧ Gemini";
+ const content = document.createElement("div");
+ content.textContent = message;
+ content.style.marginTop = "7px";
+ box.append(heading, content);
+ $("chatMessages").appendChild(box);
+ $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
+ return box;
 }
+
+function sendSuggested(message) {
+ $("chatInput").value = message;
+ sendGeminiMessage();
+}
+
+function clearGeminiChat() {
+ geminiMessages = [];
+ $("chatMessages").innerHTML = "";
+ addChatBubble("model", "Chat cleared. What would you like to investigate?");
+}
+
+async function sendGeminiMessage() {
+ const input = $("chatInput");
+ const button = $("chatSend");
+ const message = input.value.trim();
+
+ if (!message) return;
+ if (!selectedCase) {
+   toast("Select a renewal case before chatting with Gemini.");
+   return;
+ }
+ if (button.disabled) return;
+
+ input.value = "";
+ geminiMessages.push({role:"user", text:message});
+ addChatBubble("user", message);
+
+ button.disabled = true;
+ button.textContent = "Thinking...";
+ const waiting = addChatBubble("model", "Thinking...");
+
+ try {
+   const response = await fetch("/api/gemini", {
+     method:"POST",
+     headers:{"Content-Type":"application/json"},
+     body:JSON.stringify({
+       case:selectedCase,
+       messages:geminiMessages
+     })
+   });
+
+   const data = await response.json();
+   if (!response.ok) {
+     throw Error(data.error + (data.details ? ": " + data.details : ""));
+   }
+   if (!data.text) throw Error("Gemini returned an empty response.");
+
+   waiting.remove();
+   geminiMessages.push({role:"model", text:data.text});
+   addChatBubble("model", data.text);
+
+ } catch (error) {
+   waiting.remove();
+   addChatBubble("model", "Sorry, I couldn't complete that request. " + error.message);
+   geminiMessages.pop();
+ } finally {
+   button.disabled = false;
+   button.textContent = "Send ↑";
+   input.focus();
+ }
+}
+
+$("chatInput").addEventListener("keydown", function(event) {
+ if (event.key === "Enter" && !event.shiftKey) {
+   event.preventDefault();
+   sendGeminiMessage();
+ }
+});
+
 $("search").addEventListener("input",e=>{
  const q=e.target.value.toLowerCase();
  document.querySelectorAll("#allRows tr").forEach(row=>row.style.display=row.textContent.toLowerCase().includes(q)?"":"none");
