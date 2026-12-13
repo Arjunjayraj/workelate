@@ -1,5 +1,7 @@
 # Are the 12 buses booked?
 
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/arjunjayraj/workelate?utm_source=readme&utm_medium=badge)
+
 At 4:12 pm, Leena has 48 minutes to keep 12 buses for the Pune night shift. Arjun promised to follow up, someone wrote “Done”, and the VP thinks the new price is too high. Can Leena tell the plant manager the buses are booked?
 
 Build an assistant that finds the agreement, calculates the real increase, checks who approved which version, tracks the missed promise and prepares the next action. Explain what Leena can do about the buses separately from what she can agree to pay.
