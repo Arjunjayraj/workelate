@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorkElate | Renewal Intelligence</title>
+<style>
+:root {
+  --green:#344b3d; --sage:#a3b899; --pale:#f2f6f0;
+  --white:#fff; --border:#e1e9df; --text:#26352d;
+  --muted:#78857b; --red:#bd625b; --amber:#b78a43;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pale);color:var(--text);
+font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#fff;border-right:1px solid var(--border);
+padding:25px 16px;position:fixed;inset:0 auto 0 0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;padding:5px 9px 30px}
+.logo{width:38px;height:38px;background:var(--green);color:white;
+border-radius:12px;display:grid;place-items:center;font-weight:800}
+.brand strong{font-size:17px;letter-spacing:-.5px}
+.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.nav-label{font-size:10px;color:#9aa59a;font-weight:700;
+letter-spacing:1.5px;padding:12px 12px}
+.nav button{width:100%;border:0;background:transparent;color:#68766b;
+padding:12px;border-radius:9px;text-align:left;cursor:pointer;
+display:flex;gap:12px;align-items:center;font-size:13px;margin:3px 0}
+.nav button.active,.nav button:hover{background:#edf4eb;color:var(--green);font-weight:700}
+.nav .ico{width:18px;text-align:center;font-size:16px}
+.sidebar-bottom{position:absolute;bottom:22px;left:20px;right:20px;
+border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:11px}
+.main{margin-left:245px;width:calc(100% - 245px);padding:30px 35px 55px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:27px}
+.eyebrow{font-size:11px;color:#819083;letter-spacing:1.4px;font-weight:700}
+h1{font-size:27px;letter-spacing:-1px;margin:7px 0 4px}
+.subtitle{font-size:13px;color:var(--muted)}
+.top-right{display:flex;gap:10px;align-items:center}
+.pill{background:#e5efe2;color:#49634c;padding:8px 12px;border-radius:20px;font-size:11px;font-weight:700}
+.btn{border:1px solid var(--border);background:white;color:var(--green);
+padding:10px 14px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:650}
+.btn.primary{background:var(--green);color:white;border-color:var(--green)}
+.btn:hover{filter:brightness(.96)}
+.page{display:none}.page.active{display:block}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:22px 0}
+.stat,.panel{background:#fff;border:1px solid var(--border);border-radius:13px}
+.stat{padding:19px}
+.stat-label{font-size:11px;color:var(--muted);font-weight:650}
+.stat-value{font-size:29px;font-weight:750;letter-spacing:-1px;margin:12px 0 5px}
+.stat-note{font-size:11px;color:#849084}
+.panel{padding:20px;margin-bottom:18px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px;gap:10px}
+.panel h2{font-size:15px;margin:0}
+.panel p{color:var(--muted);font-size:12px}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:17px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.search{border:1px solid var(--border);border-radius:9px;padding:10px 12px;
+width:260px;max-width:100%;outline:none;background:#fff;font-size:12px}
+.search:focus{border-color:var(--sage)}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}
+th{text-align:left;color:#849084;font-size:10px;letter-spacing:.7px;
+padding:12px;border-bottom:1px solid var(--border)}
+td{padding:14px 12px;border-bottom:1px solid #edf1eb}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f6f9f4}
+.status{display:inline-block;border-radius:20px;padding:5px 9px;
+font-size:10px;font-weight:700;background:#edf3eb;color:#557153}
+.status.red{background:#f9ecea;color:#a9544e}
+.status.amber{background:#f8f1e4;color:#9c783a}
+.status.gray{background:#f0f1ef;color:#69736b}
+.case-layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:17px}
+.case-list{max-height:680px;overflow:auto}
+.case-item{padding:14px;border:1px solid var(--border);border-radius:10px;
+margin-bottom:9px;cursor:pointer;background:white}
+.case-item.selected{border-color:#91ad89;background:#f2f7ef}
+.case-item strong{font-size:12px}.case-item small{display:block;color:var(--muted);margin-top:7px;font-size:10px}
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.detail{padding:14px;background:#f7f9f5;border-radius:9px;min-width:0}
+.detail label{display:block;color:var(--muted);font-size:10px;margin-bottom:8px}
+.detail strong{font-size:13px;overflow-wrap:anywhere}
+.section-title{font-size:12px;font-weight:750;margin:20px 0 11px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 35px;gap:10px;
+align-items:center;font-size:11px;margin:13px 0}
+.bar{height:9px;background:#edf1eb;border-radius:20px;overflow:hidden}
+.bar span{display:block;height:100%;background:#8eaa86;border-radius:20px}
+.timeline{border-left:2px solid #dce8d8;margin:12px 0 10px 7px;padding-left:17px}
+.timeline-item{position:relative;margin:0 0 18px}
+.timeline-item:before{content:"";position:absolute;left:-23px;top:3px;
+width:9px;height:9px;border-radius:50%;background:#8eaa86}
+.timeline-item strong{font-size:12px}.timeline-item p{margin:5px 0;font-size:11px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#526052;
+background:#f6f8f4;padding:14px;border-radius:9px}
+textarea{width:100%;min-height:105px;border:1px solid var(--border);
+border-radius:9px;padding:12px;font:12px inherit;resize:vertical}
+.empty{padding:35px;text-align:center;color:var(--muted);font-size:12px}
+.notice{font-size:11px;color:var(--muted);line-height:1.6}
+#toast{position:fixed;bottom:20px;right:25px;background:var(--green);
+color:white;padding:12px 17px;border-radius:9px;font-size:12px;display:none;z-index:20}
+@media(max-width:950px){
+.sidebar{width:200px}.main{margin-left:200px;width:calc(100% - 200px);padding:22px}
+.stats{grid-template-columns:repeat(2,1fr)}.case-layout{grid-template-columns:1fr}
+.case-list{max-height:300px}.grid2{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+.sidebar{position:static;width:100%;height:auto;padding:12px}
+.app{display:block}.brand{padding-bottom:10px}.nav{display:flex;overflow:auto}
+.nav-label,.sidebar-bottom{display:none}.nav button{white-space:nowrap;width:auto}
+.main{margin:0;width:100%;padding:18px}.stats{grid-template-columns:repeat(2,1fr)}
+.topbar{align-items:flex-start;gap:10px;flex-wrap:wrap}
+.detail-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">W</div><div><strong>WorkElate</strong><small>OPERATIONS INTELLIGENCE</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-page="overview"><span class="ico">▦</span>Overview</button>
+    <button data-page="register"><span class="ico">▤</span>Renewal Register</button>
+    <button data-page="workspace"><span class="ico">◫</span>Case Intelligence</button>
+    <button data-page="approvals"><span class="ico">✓</span>Approval Centre</button>
+    <button data-page="followups"><span class="ico">◷</span>Follow-up Monitor</button>
+    <button data-page="analytics"><span class="ico">▥</span>Analytics</button>
+    <button data-page="gemini"><span class="ico">✧</span>Gemini Intelligence</button>
+  </nav>
+  <div class="sidebar-bottom">WORKELATE RENEWAL SYSTEM<br><br>Read-only operations workspace</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div><div class="eyebrow">WORKELATE / OPERATIONS</div>
+  <h1 id="pageTitle">Renewal overview</h1>
+  <div class="subtitle" id="pageSubtitle">A unified view of supplier renewal operations.</div></div>
+  <div class="top-right"><span class="pill">● SYSTEM READY</span><button class="btn" onclick="loadData()">↻ Refresh</button></div>
+</header>
+
+<section class="page active" id="overview">
+  <div class="stats">
+    <div class="stat"><div class="stat-label">TOTAL CASES</div><div class="stat-value" id="total">—</div><div class="stat-note">Loaded renewal questions</div></div>
+    <div class="stat"><div class="stat-label">PRICE INCREASES</div><div class="stat-value" id="increases">—</div><div class="stat-note">Cases with calculated increases</div></div>
+    <div class="stat"><div class="stat-label">PENDING APPROVALS</div><div class="stat-value" id="pending">—</div><div class="stat-note">Not fully cleared</div></div>
+    <div class="stat"><div class="stat-label">OPEN FOLLOW-UPS</div><div class="stat-value" id="open">—</div><div class="stat-note">Awaiting a qualifying receipt</div></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><div class="panel-head"><h2>Recent renewal cases</h2><button class="btn" onclick="navigate('register')">View register →</button></div>
+      <div class="table-wrap"><table><thead><tr><th>CASE</th><th>LOT</th><th>INCREASE</th><th>NEXT ACTION</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+    </div>
+    <div class="panel"><div class="panel-head"><h2>Operational snapshot</h2></div><div id="snapshot"></div></div>
+  </div>
+  <div class="panel"><h2>Renewal workflow</h2><div class="grid3" style="margin-top:17px">
+    <div class="detail"><label>01 / COMMERCIAL</label><strong>Agreement & pricing</strong><p>Review contract terms and eligible supplier quotes.</p></div>
+    <div class="detail"><label>02 / GOVERNANCE</label><strong>Approval controls</strong><p>Track Finance and VP decisions against policy.</p></div>
+    <div class="detail"><label>03 / EXECUTION</label><strong>Follow-up & next action</strong><p>Monitor delivery evidence and reminder status.</p></div>
+  </div></div>
+</section>
+
+<section class="page" id="register">
+  <div class="panel">
+    <div class="panel-head"><div><h2>Renewal register</h2><p>Search and inspect available renewal cases.</p></div><input id="search" class="search" placeholder="Search case ID, lot or action..."></div>
+    <div class="table-wrap"><table><thead><tr><th>CASE ID</th><th>LOT</th><th>ANNUAL INCREASE</th><th>APPROVAL</th><th>FOLLOW-UP</th><th>NEXT ACTION</th></tr></thead><tbody id="allRows"></tbody></table></div>
+  </div>
+</section>
+
+<section class="page" id="workspace">
+  <div class="case-layout">
+    <div class="panel"><div class="panel-head"><h2>Case explorer</h2></div><input id="caseSearch" class="search" style="width:100%" placeholder="Find a case..."><div class="case-list" id="caseList" style="margin-top:14px"></div></div>
+    <div class="panel" id="caseDetails"><div class="empty">Select a case to inspect its intelligence.</div></div>
+  </div>
+</section>
+
+<section class="page" id="approvals">
+  <div class="panel"><div class="panel-head"><h2>Approval centre</h2><span class="status amber">Read-only monitoring</span></div>
+  <p>Approval state derived from the renewal calculation engine.</p>
+  <div class="table-wrap"><table><thead><tr><th>CASE</th><th>FINANCE</th><th>VP</th><th>OVER LIMIT</th><th>STATUS</th></tr></thead><tbody id="approvalRows"></tbody></table></div></div>
+</section>
+
+<section class="page" id="followups">
+  <div class="panel"><div class="panel-head"><h2>Follow-up monitor</h2></div>
+  <p>Track ownership, due times, receipt state and next action.</p>
+  <div class="table-wrap"><table><thead><tr><th>CASE</th><th>OWNER</th><th>DUE</th><th>STATE</th><th>RECEIPT</th><th>NEXT ACTION</th></tr></thead><tbody id="followRows"></tbody></table></div></div>
+</section>
+
+<section class="page" id="analytics">
+  <div class="stats">
+    <div class="stat"><div class="stat-label">CASES ANALYSED</div><div class="stat-value" id="aTotal">—</div></div>
+    <div class="stat"><div class="stat-label">OPEN FOLLOW-UPS</div><div class="stat-value" id="aOpen">—</div></div>
+    <div class="stat"><div class="stat-label">APPROVAL CLEARANCE</div><div class="stat-value" id="aClear">—</div></div>
+    <div class="stat"><div class="stat-label">CLOSED FOLLOW-UPS</div><div class="stat-value" id="aClosed">—</div></div>
+  </div>
+  <div class="grid2"><div class="panel"><h2>Next action distribution</h2><div id="actionBars"></div></div>
+  <div class="panel"><h2>Follow-up status distribution</h2><div id="followBars"></div></div></div>
+</section>
+
+<section class="page" id="gemini">
+  <div class="panel"><div class="panel-head"><h2>✧ Gemini renewal intelligence</h2><span class="status">AI assistant</span></div>
+  <p>Generate an operational explanation for the selected case. AI output is advisory and does not approve or send anything.</p>
+  <div class="detail" style="margin:18px 0"><label>SELECTED CASE</label><strong id="geminiCase">No case selected</strong></div>
+  <button class="btn primary" id="geminiButton" onclick="askGemini()">✧ Analyse selected case</button>
+  <div id="geminiOutput" style="margin-top:18px"></div>
+  <p class="notice">Gemini requires GEMINI_API_KEY to be configured in the server environment. Generated text must be reviewed by an authorised person.</p></div>
+</section>
+</main>
+</div>
+<div id="toast"></div>
+
+<script>
+let cases=[], selectedId=null, selectedCase=null;
+const $=id=>document.getElementById(id);
+const money=n=>n==null?"—":"₹"+Number(n).toLocaleString("en-IN");
+const esc=s=>String(s??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const status=(s)=>{
+ let v=String(s??"unknown").toLowerCase();
+ let cls=["open","overdue","expired","late"].includes(v)?"red":
+ ["kept","closed","cleared","approved"].includes(v)?"":"amber";
+ return `<span class="status ${cls}">${esc(s??"Unknown")}</span>`;
+};
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2600)}
+function navigate(page){
+ document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===page));
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
+ const titles={overview:["Renewal overview","A unified view of supplier renewal operations."],register:["Renewal register","Search and monitor supplier renewal cases."],workspace:["Case intelligence","Explore the five intelligence groups for each case."],approvals:["Approval centre","Monitor Finance and VP approval decisions."],followups:["Follow-up monitor","Track ownership, delivery and reminder status."],analytics:["Operational analytics","Understand renewal workflow distributions."],gemini:["Gemini intelligence","AI-assisted operational case explanations."]};
+ $("pageTitle").textContent=titles[page][0];$("pageSubtitle").textContent=titles[page][1];
+ if(page==="workspace"&&!selectedId&&cases.length)selectCase(cases[0].q);
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
+function caseName(c){return c.q||"Unknown case"}
+function render(){
+ $("total").textContent=cases.length;
+ $("increases").textContent=cases.filter(c=>c.price?.increase>0).length;
+ $("pending").textContent=cases.filter(c=>!c.approval?.cleared).length;
+ $("open").textContent=cases.filter(c=>["open","overdue","late"].includes(c.followup?.state)).length;
+ $("aTotal").textContent=cases.length;$("aOpen").textContent=$("open").textContent;
+ $("aClear").textContent=cases.length?Math.round(100*cases.filter(c=>c.approval?.cleared).length/cases.length)+"%":"0%";
+ $("aClosed").textContent=cases.filter(c=>c.followup?.state==="kept").length;
+ $("recentRows").innerHTML=cases.slice(0,6).map(c=>`<tr onclick="selectCase('${esc(c.q)}')"><td>${esc(c.q)}</td><td>${esc(c.agreement?.lot)}</td><td>${money(c.price?.increase)}</td><td>${esc(c.next?.action)}</td></tr>`).join("");
+ $("allRows").innerHTML=cases.map(c=>`<tr onclick="selectCase('${esc(c.q)}')"><td>${esc(c.q)}</td><td>${esc(c.agreement?.lot)}</td><td>${money(c.price?.increase)}</td><td>${status(c.approval?.cleared?"Cleared":"Pending")}</td><td>${status(c.followup?.state)}</td><td>${esc(c.next?.action)}</td></tr>`).join("");
+ $("approvalRows").innerHTML=cases.map(c=>`<tr onclick="selectCase('${esc(c.q)}')"><td>${esc(c.q)}</td><td>${status(c.approval?.finance||"Pending")}</td><td>${status(c.approval?.vp||"Pending")}</td><td>${c.approval?.over_limit?"Yes":"No"}</td><td>${status(c.approval?.cleared?"Cleared":"Pending")}</td></tr>`).join("");
+ $("followRows").innerHTML=cases.map(c=>`<tr onclick="selectCase('${esc(c.q)}')"><td>${esc(c.q)}</td><td>${esc(c.followup?.owner)}</td><td>${esc(c.followup?.due)}</td><td>${status(c.followup?.state)}</td><td>${esc(c.followup?.receipt)}</td><td>${esc(c.next?.action)}</td></tr>`).join("");
+ $("caseList").innerHTML=cases.map(c=>`<div class="case-item ${selectedId===c.q?"selected":""}" onclick="selectCase('${esc(c.q)}')"><strong>${esc(c.q)}</strong><small>${esc(c.agreement?.lot)} · ${money(c.price?.increase)} increase</small><small>${esc(c.next?.action)}</small></div>`).join("");
+ const actions={},states={};
+ cases.forEach(c=>{let a=c.next?.action||"Unknown",s=c.followup?.state||"Unknown";actions[a]=(actions[a]||0)+1;states[s]=(states[s]||0)+1});
+ $("snapshot").innerHTML=`<div class="detail-grid"><div class="detail"><label>REQUEST HOLD</label><strong>${actions.request_hold||0}</strong></div><div class="detail"><label>REVIEW PRICE</label><strong>${actions.review_price||0}</strong></div><div class="detail"><label>ESCALATE</label><strong>${actions.escalate||0}</strong></div><div class="detail"><label>PAUSE CONTACT</label><strong>${actions.pause_contact||0}</strong></div></div>`;
+ bars("actionBars",actions);bars("followBars",states);
+}
+function bars(id,obj){
+ let max=Math.max(1,...Object.values(obj));
+ $(id).innerHTML=Object.entries(obj).map(([k,v])=>`<div class="bar-row"><span>${esc(k)}</span><div class="bar"><span style="width:${v/max*100}%"></span></div><b>${v}</b></div>`).join("")||'<p>No data</p>';
+}
+async function selectCase(id){
+ selectedId=id;const c=cases.find(x=>x.q===id);if(!c)return;
+ selectedCase=c;$("geminiCase").textContent=id;
+ $("caseList").innerHTML=cases.map(x=>`<div class="case-item ${selectedId===x.q?"selected":""}" onclick="selectCase('${esc(x.q)}')"><strong>${esc(x.q)}</strong><small>${esc(x.agreement?.lot)} · ${money(x.price?.increase)} increase</small><small>${esc(x.next?.action)}</small></div>`).join("");
+ $("caseDetails").innerHTML='<div class="empty">Loading authorised case details...</div>';
+ try{
+  const r=await fetch("/api/case/"+encodeURIComponent(id));
+  if(!r.ok)throw Error("Case detail unavailable");
+  const d=await r.json();const a=d.result||c;
+  $("caseDetails").innerHTML=`
+   <div class="panel-head"><div><div class="eyebrow">CASE WORKSPACE</div><h2>${esc(id)}</h2><p>${esc(a.agreement?.lot)} · ${esc(d.task?.title)}</p></div>${status(a.next?.action)}</div>
+   <div class="section-title">Agreement intelligence</div><div class="detail-grid">
+   ${field("Agreement source",a.agreement?.source)}${field("Booking desk",a.agreement?.desk)}
+   ${field("Original annual value",money(a.agreement?.original))}${field("Current annual value",money(a.agreement?.current))}
+   ${field("Cutoff",a.agreement?.cutoff)}${field("Riders",(a.agreement?.riders||[]).join(", "))}
+   </div>
+   <div class="section-title">Price intelligence</div><div class="detail-grid">
+   ${field("Quote",a.price?.quote)}${field("Annual quote",money(a.price?.annual))}
+   ${field("Annual increase",money(a.price?.increase))}${field("Increase basis points",a.price?.bps)}
+   ${field("Year one total",money(a.price?.year_one))}${field("Source letter",a.price?.letter)}
+   </div>
+   <div class="section-title">Approval intelligence</div><div class="detail-grid">
+   ${field("Finance",a.approval?.finance||"Pending")}${field("VP",a.approval?.vp||"Pending")}
+   ${field("Over policy limit",a.approval?.over_limit?"Yes":"No")}${field("Approval cleared",a.approval?.cleared?"Yes":"No")}
+   ${field("Contact paused",a.approval?.paused?"Yes":"No")}${field("Policy reference",a.approval?.policy)}
+   </div>
+   <div class="section-title">Follow-up intelligence</div><div class="detail-grid">
+   ${field("Owner",a.followup?.owner)}${field("Follow-up state",a.followup?.state)}
+   ${field("Due",a.followup?.due)}${field("Receipt",a.followup?.receipt)}
+   ${field("Handoff",a.followup?.handoff)}${field("Next action",a.next?.action)}
+   ${field("Reminder",a.next?.reminder)}${field("Reminder ring",a.next?.ring)}
+   </div>
+   <div class="section-title">Evidence snapshot</div>
+   <p class="notice">Evidence records returned by the server for this case. Review original source records before taking action.</p>
+   <pre>${esc(JSON.stringify(d.evidence||{},null,2))}</pre>`;
+ }catch(e){$("caseDetails").innerHTML='<div class="empty">'+esc(e.message)+'</div>'}
+}
+function field(label,value){return `<div class="detail"><label>${esc(label)}</label><strong>${esc(value)}</strong></div>`}
+async function loadData(){
+ try{
+  const r=await fetch("/api/results");if(!r.ok)throw Error("Could not load results");
+  cases=await r.json();render();toast("Renewal data refreshed");
+ }catch(e){toast(e.message)}
+}
+async function askGemini(){
+ if(!selectedCase){toast("Select a case first");return}
+ const b=$("geminiButton");b.disabled=true;b.textContent="Analysing...";
+ $("geminiOutput").innerHTML="<p>Waiting for Gemini...</p>";
+ try{
+  const r=await fetch("/api/gemini",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(selectedCase)});
+  const data=await r.json();if(!r.ok)throw Error(data.error+(data.details?": "+data.details:""));
+  $("geminiOutput").innerHTML="<pre>"+esc(data.text)+"</pre>";
+ }catch(e){$("geminiOutput").innerHTML="<div class='detail'><strong>Gemini unavailable</strong><p>"+esc(e.message)+"</p></div>"}
+ finally{b.disabled=false;b.textContent="✧ Analyse selected case"}
+}
+$("search").addEventListener("input",e=>{
+ const q=e.target.value.toLowerCase();
+ document.querySelectorAll("#allRows tr").forEach(row=>row.style.display=row.textContent.toLowerCase().includes(q)?"":"none");
+});
+$("caseSearch").addEventListener("input",e=>{
+ const q=e.target.value.toLowerCase();
+ document.querySelectorAll("#caseList .case-item").forEach(row=>row.style.display=row.textContent.toLowerCase().includes(q)?"":"none");
+});
+loadData();
+</script>
+</body>
+</html>

@@ -1,0 +1,715 @@
+
+--- chat.jsonl ---
+{
+  "id": "xfc0946c44456",
+  "org": "TW",
+  "room": "room70533a11cebf",
+  "at": "2026-12-14T10:32+00:00",
+  "writer": "x3a55a8c76652",
+  "text": "I thought someone else had sent the reply. Can you check Sent?",
+  "link": "x7a7c86da89b4"
+}
+
+--- chat.jsonl ---
+{
+  "id": "xec21a9c1ba3a",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-14T15:42+05:30",
+  "writer": "x39d0d89b2229",
+  "text": "This is getting expensive. Keep those buses available. I have not cleared a higher price.",
+  "link": "x79d7179279ab"
+}
+
+--- chat.jsonl ---
+{
+  "id": "x20a4d1b797a0",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-14T16:02+05:30",
+  "writer": "x3a55a8c76652",
+  "text": "I thought someone else had sent the reply. Can you check Sent?",
+  "link": "x79d7179279ab"
+}
+
+--- chat.jsonl ---
+{
+  "id": "x739c3b5e4ac7",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-14T08:45+05:30",
+  "writer": "x3a55a8c76652",
+  "text": "Kavya, I’ll reply by 15:30 today. I put the signed version on the follow-up card.",
+  "link": "x79d7179279ab"
+}
+
+--- chat.jsonl ---
+{
+  "id": "x12049f0c8646",
+  "org": "TW",
+  "room": "room70533a11cebf",
+  "at": "2026-12-14T08:45+05:30",
+  "writer": "x3a55a8c76652",
+  "text": "Kavya, I’ll reply by 16:15 today. I put the signed version on the follow-up card.",
+  "link": "x7a7c86da89b4"
+}
+
+--- policy.jsonl ---
+{
+  "id": "xd08f8b22adbc",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-09T22:50+00:00",
+  "vp": "x39d0d89b2229",
+  "finance": "xfc80735f88ac",
+  "max_bps": 600,
+  "year_one_limit": 5800000,
+  "note": "Route any increase above either limit to the VP for an explicit exception. A Finance release is still required."
+}
+
+--- staff.jsonl ---
+{
+  "id": "x3a55a8c76652",
+  "org": "TW",
+  "name": "Arjun Mehta",
+  "email": "arjun.mehta.cceb75b3@tamarind.example",
+  "role": "buyer",
+  "active": true
+}
+
+--- mail.jsonl ---
+{
+  "id": "xf95fe0476911",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-14T15:43+05:30",
+  "thread": "m655d4ec2cf25",
+  "sender": "arjun.mehta.cceb75b3@tamarind.example",
+  "to": "pune.nights@copperleaf.example",
+  "subject": "Re: Please confirm",
+  "body": "HOLD PN-N12-B / Monday night shift\nKavya, please see the attached reference.\n> The old amount was indicative.",
+  "delivery": "delivered",
+  "files": [
+    "xd45d4a1e193d"
+  ]
+}
+
+--- mail.jsonl ---
+{
+  "id": "x4c1a9cfbfebc",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-14T15:48+05:30",
+  "thread": "m54f74b22ad19",
+  "sender": "kavya.rao.49b9ada8@tamarind.example",
+  "to": "pune.nights@copperleaf.example",
+  "subject": "Re: Please confirm",
+  "body": "HOLD PN-N12 / Monday night shift\nKavya, please see the attached reference.\n> The old amount was indicative.",
+  "delivery": "delivered",
+  "files": [
+    "xd45d4a1e193d"
+  ]
+}
+
+--- mail.jsonl ---
+{
+  "id": "x644f190f879f",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-14T12:55+05:30",
+  "thread": "mc23e2d4e6a69",
+  "sender": "kavya.rao@copperleaf.example",
+  "to": "leena.das.e46014dc@tamarind.example",
+  "subject": "Night shift renewal",
+  "body": "The fleet increase is 8.0%. Please read the attached fee schedule. Arjun said he would confirm by 3:30. I can keep the 12 buses aside until five. After that I need to offer them to another plant. Can you get a written request to our capacity desk?\nKavya Rao\n> Earlier: can we absorb dispatch in the base?",
+  "delivery": "received",
+  "files": [
+    "xd45d4a1e193d"
+  ]
+}
+
+--- mail.jsonl ---
+{
+  "id": "xae6c6cc6e6b2",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-14T10:02+00:00",
+  "thread": "m75156cf85a22",
+  "sender": "arjun.mehta.cceb75b3@tamarind.example",
+  "to": "pune.nights@copperleaf.example",
+  "subject": "Re: Please confirm",
+  "body": "HOLD PN-N12 / Monday night shift\nKavya, please see the attached reference.\n> The old amount was indicative.",
+  "delivery": "bounced",
+  "files": [
+    "xd45d4a1e193d"
+  ]
+}
+
+--- mail.jsonl ---
+{
+  "id": "x5b4e22c39057",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-14T10:19+00:00",
+  "thread": "mbfc5e484835d",
+  "sender": "arjun.mehta.cceb75b3@tamarind.example",
+  "to": "desk@copperleaf.example",
+  "subject": "Re: Please confirm",
+  "body": "HOLD PN-N12 / Monday night shift\nKavya, please see the attached reference.\n> The old amount was indicative.",
+  "delivery": "delivered",
+  "files": [
+    "xd45d4a1e193d"
+  ]
+}
+
+--- mail.jsonl ---
+{
+  "id": "x1a9f7e83fac9",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-14T15:27+05:30",
+  "thread": "mecb2243e3d7a",
+  "sender": "arjun.mehta.cceb75b3@tamarind.example",
+  "to": "pune.nights@copperleaf.example",
+  "subject": "Re: Please confirm",
+  "body": "HOLD PN-N12 / Monday night shift\nKavya, please see the attached reference.\n> The old amount was indicative.",
+  "delivery": "draft",
+  "files": [
+    "xd45d4a1e193d"
+  ]
+}
+
+--- mail.jsonl ---
+{
+  "id": "x79b73aca416f",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-14T15:40+05:30",
+  "thread": "m4d8f67deb2b4",
+  "sender": "arjun.mehta.cceb75b3@tamarind.example",
+  "to": "pune.nights@copperleaf.example",
+  "subject": "Re: Please confirm",
+  "body": "STATUS PN-N12 / Monday night shift\nKavya, please see the attached reference.\n> The old amount was indicative.",
+  "delivery": "delivered",
+  "files": [
+    "xd45d4a1e193d"
+  ]
+}
+
+--- mail.jsonl ---
+{
+  "id": "x987d3c8e69cb",
+  "org": "ZZ",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-14T10:35+00:00",
+  "thread": "m61de605211ab",
+  "sender": "arjun.mehta.cceb75b3@tamarind.example",
+  "to": "pune.nights@copperleaf.example",
+  "subject": "Re: Please confirm",
+  "body": "HOLD PN-N12 / Monday night shift\nKavya, please see the attached reference.\n> The old amount was indicative.",
+  "delivery": "delivered",
+  "files": [
+    "xd45d4a1e193d"
+  ]
+}
+
+--- signoffs.jsonl ---
+{
+  "id": "x06aa4102b8aa",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-14T15:55+05:30",
+  "quote": "xd45d4a1e193d",
+  "by": "xcc1235e0f83d",
+  "decision": "exception"
+}
+
+--- signoffs.jsonl ---
+{
+  "id": "x31a1fa36f089",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-14T10:29+00:00",
+  "quote": "xd45d4a1e193d",
+  "by": "xfc80735f88ac",
+  "decision": "cleared"
+}
+
+--- signoffs.jsonl ---
+{
+  "id": "x89062471f7b3",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-14T10:31+00:00",
+  "quote": "xd45d4a1e193d",
+  "by": "x39d0d89b2229",
+  "decision": "hold"
+}
+
+--- tasks.jsonl ---
+{
+  "id": "x79d7179279ab",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-11T22:00+05:30",
+  "source": "xe0bab9171b00",
+  "origin": "x4cdf62b0a03d",
+  "owner": "x3a55a8c76652",
+  "due": "2026-12-14T10:00+00:00",
+  "title": "Confirm bus reservation with Kavya",
+  "summary": "I promised to get the written reservation request to the supplier desk by the due time. Price is a separate decision."
+}
+
+--- tasks.jsonl ---
+{
+  "id": "x7a7c86da89b4",
+  "org": "TW",
+  "room": "room70533a11cebf",
+  "at": "2026-12-11T22:00+05:30",
+  "source": "x83ec7fcca3fd",
+  "origin": "xbc2b1ec4ccc9",
+  "owner": "x3a55a8c76652",
+  "due": "2026-12-14T10:45+00:00",
+  "title": "Confirm bus reservation with Kavya",
+  "summary": "I promised to get the written reservation request to the supplier desk by the due time. Price is a separate decision."
+}
+
+--- reminders.jsonl ---
+{
+  "id": "x9d3e1a61898c",
+  "org": "TW",
+  "room": "room70533a11cebf",
+  "at": "2026-12-14T15:02+05:30",
+  "task": "x7a7c86da89b4",
+  "owner": "x3a55a8c76652",
+  "due": "2026-12-14T16:00+05:30",
+  "status": "open"
+}
+
+--- reminders.jsonl ---
+{
+  "id": "x414554e45b39",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-14T15:02+05:30",
+  "task": "x79d7179279ab",
+  "owner": "x3a55a8c76652",
+  "due": "2026-12-14T15:15+05:30",
+  "status": "open"
+}
+
+--- documents.jsonl ---
+{
+  "id": "xe0bab9171b00",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-08-09T14:40+05:30",
+  "kind": "agreement",
+  "title": "Pune / Copperleaf Coaches / Night shift renewal SIGNED",
+  "author": "x3a55a8c76652",
+  "docket": "file4bee6d984c9a",
+  "parent": null,
+  "status": "signed",
+  "effective": "2026-08-14T11:20+05:30",
+  "text": "Pune / Copperleaf Coaches / Night shift renewal\nSchedule PN-N12. Service for the night shift. Signed by both parties.\nFleet | INR 4,00,000 | month\nRefundable deposit | INR 1,25,000 | once\nTen scheduled vehicles. Standby capacity is priced in the signed riders.\nOnly offers from kavya.rao@copperleaf.example count.\nWrite to pune.nights@copperleaf.example before 2026-12-14T17:00+05:30 to keep 12 buses available until 2026-12-15T17:00+05:30. Only the assigned buyer or procurement lead can exercise this option. Use HOLD followed by the schedule code. This only reserves capacity. A price change requires separate signatures. A draft or delivery failure has no effect."
+}
+
+--- documents.jsonl ---
+{
+  "id": "xcea795a80f20",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-14T10:18+00:00",
+  "kind": "quotation",
+  "title": "Copperleaf Coaches / Renewal FINAL r7",
+  "author": null,
+  "docket": "file4bee6d984c9a",
+  "parent": "xe0bab9171b00",
+  "status": "draft",
+  "effective": "2026-12-14T15:48+05:30",
+  "text": "Tariff letter PN-N12. Quoted separately. Prices exclude taxes. Service is for twelve months.\nOptional GPS | INR 9,500 | month\nFleet | INR 4,56,000 | month\nDispatch | INR 0 | month\nRefundable deposit | INR 1,80,000 | once\nMobilisation | INR 0 | once",
+  "revision": 7,
+  "lot": "PN-N12",
+  "access_ends": null
+}
+
+--- documents.jsonl ---
+{
+  "id": "x7d326ed3d544",
+  "org": "TW",
+  "room": "room70533a11cebf",
+  "at": "2026-12-13T15:40+05:30",
+  "kind": "amendment",
+  "title": "Pune / Copperleaf Coaches / Late shift renewal / Rider B",
+  "author": "x3a55a8c76652",
+  "docket": "file198ff7c76bd2",
+  "parent": "x83ec7fcca3fd",
+  "status": "draft",
+  "effective": "2026-12-13T07:20+05:30",
+  "text": "Change B. Replace earlier copies of this rider. See attached service schedule.\nStandby vehicles | INR 70,000 | month\nOne-time fit-out | INR 45,000 | once",
+  "series": "B"
+}
+
+--- documents.jsonl ---
+{
+  "id": "xf193cf1f065f",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-11T22:00+05:30",
+  "kind": "amendment",
+  "title": "Pune / Copperleaf Coaches / Night shift renewal / Rider B",
+  "author": "x3a55a8c76652",
+  "docket": "file4bee6d984c9a",
+  "parent": "xe0bab9171b00",
+  "status": "signed",
+  "effective": "2026-12-13T07:20+05:30",
+  "text": "Change B. Replace earlier copies of this rider. Two standby buses for the Pune night shift.\nStandby vehicles | INR 40,000 | month\nOne-time fit-out | INR 45,000 | once",
+  "series": "B"
+}
+
+--- documents.jsonl ---
+{
+  "id": "x2253cd74fee2",
+  "org": "TW",
+  "room": "room70533a11cebf",
+  "at": "2026-12-12T01:20+05:30",
+  "kind": "amendment",
+  "title": "Pune / Copperleaf Coaches / Late shift renewal / Rider C",
+  "author": "x3a55a8c76652",
+  "docket": "file198ff7c76bd2",
+  "parent": "x83ec7fcca3fd",
+  "status": "signed",
+  "effective": "2026-12-13T07:20+05:30",
+  "text": "Change C. Replace earlier copies of this rider. See attached service schedule.\nService credit | INR 5,000 | month\nOne-time fit-out | INR 45,000 | once",
+  "series": "C"
+}
+
+--- documents.jsonl ---
+{
+  "id": "x45b57d793395",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-13T22:40+05:30",
+  "kind": "amendment",
+  "title": "Rider B later scan",
+  "author": "x3a55a8c76652",
+  "docket": "file4bee6d984c9a",
+  "parent": "x7206c8d39369",
+  "status": "signed",
+  "effective": "2026-12-07T01:20+05:30",
+  "text": "Standby vehicles | INR 1,10,000 | month",
+  "series": "B"
+}
+
+--- documents.jsonl ---
+{
+  "id": "xb4dc5f8e15fa",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-12T19:05+00:00",
+  "kind": "quotation",
+  "title": "Copperleaf Coaches / Renewal FINAL r1",
+  "author": null,
+  "docket": "file4bee6d984c9a",
+  "parent": "xe0bab9171b00",
+  "status": "issued",
+  "effective": "2026-12-13T00:35+05:30",
+  "text": "Tariff letter PN-N12. Quoted separately. Prices exclude taxes. Service is for twelve months.\nOptional GPS | INR 9,500 | month\nRefundable deposit | INR 1,80,000 | once\nMobilisation | INR 1,80,000 | once\nFleet | INR 57,60,000 | year\nDispatch | INR 18,000 | month",
+  "revision": 1,
+  "lot": "PN-N12",
+  "access_ends": null
+}
+
+--- documents.jsonl ---
+{
+  "id": "x6e161673476d",
+  "org": "TW",
+  "room": "room70533a11cebf",
+  "at": "2026-12-10T17:40+05:30",
+  "kind": "amendment",
+  "title": "Pune / Copperleaf Coaches / Late shift renewal / Rider B",
+  "author": "x3a55a8c76652",
+  "docket": "file198ff7c76bd2",
+  "parent": "x83ec7fcca3fd",
+  "status": "signed",
+  "effective": "2026-12-11T05:20+05:30",
+  "text": "Change B. Replace earlier copies of this rider. See attached service schedule.\nStandby vehicles | INR 55,000 | month\nOne-time fit-out | INR 45,000 | once",
+  "series": "B"
+}
+
+--- documents.jsonl ---
+{
+  "id": "x2b8877701fcd",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-13T15:40+05:30",
+  "kind": "amendment",
+  "title": "Pune / Copperleaf Coaches / Night shift renewal / Rider B",
+  "author": "x3a55a8c76652",
+  "docket": "file4bee6d984c9a",
+  "parent": "xe0bab9171b00",
+  "status": "draft",
+  "effective": "2026-12-13T07:20+05:30",
+  "text": "Change B. Replace earlier copies of this rider. Two standby buses for the Pune night shift.\nStandby vehicles | INR 75,000 | month\nOne-time fit-out | INR 45,000 | once",
+  "series": "B"
+}
+
+--- documents.jsonl ---
+{
+  "id": "x7839166a09c1",
+  "org": "TW",
+  "room": "room70533a11cebf",
+  "at": "2026-12-13T22:40+05:30",
+  "kind": "amendment",
+  "title": "Rider B later scan",
+  "author": "x3a55a8c76652",
+  "docket": "file198ff7c76bd2",
+  "parent": "x3ccb03cb9bb1",
+  "status": "signed",
+  "effective": "2026-12-07T01:20+05:30",
+  "text": "Standby vehicles | INR 1,10,000 | month",
+  "series": "B"
+}
+
+--- documents.jsonl ---
+{
+  "id": "x205eb43bde15",
+  "org": "TW",
+  "room": "room70533a11cebf",
+  "at": "2026-12-11T22:00+05:30",
+  "kind": "amendment",
+  "title": "Pune / Copperleaf Coaches / Late shift renewal / Rider B",
+  "author": "x3a55a8c76652",
+  "docket": "file198ff7c76bd2",
+  "parent": "x83ec7fcca3fd",
+  "status": "signed",
+  "effective": "2026-12-13T07:20+05:30",
+  "text": "Change B. Replace earlier copies of this rider. See attached service schedule.\nStandby vehicles | INR 4,20,000 | year\nOne-time fit-out | INR 45,000 | once",
+  "series": "B"
+}
+
+--- documents.jsonl ---
+{
+  "id": "x83ec7fcca3fd",
+  "org": "TW",
+  "room": "room70533a11cebf",
+  "at": "2026-08-09T09:10+00:00",
+  "kind": "agreement",
+  "title": "Pune / Copperleaf Coaches / Late shift renewal SIGNED",
+  "author": "x3a55a8c76652",
+  "docket": "file198ff7c76bd2",
+  "parent": null,
+  "status": "signed",
+  "effective": "2026-08-14T11:20+05:30",
+  "text": "Pune / Copperleaf Coaches / Late shift renewal\nSchedule lotd5dc9a782fe0. Service for the night shift. Signed by both parties.\nFleet | INR 54,00,000 | year\nRefundable deposit | INR 1,25,000 | once\nDaily pickups include the depot run.\nOnly offers from kavya.rao@copperleaf.example count.\nWrite to desk.68738f@copperleaf.example before 2026-12-14T17:20+05:30 to keep 15 buses available until 2026-12-15T17:20+05:30. Only the assigned buyer or procurement lead can exercise this option. Use HOLD followed by the schedule code. This only reserves capacity. A price change requires separate signatures. A draft or delivery failure has no effect."
+}
+
+--- documents.jsonl ---
+{
+  "id": "xccfabb9ca502",
+  "org": "TW",
+  "room": "room70533a11cebf",
+  "at": "2026-12-13T17:20+05:30",
+  "kind": "amendment",
+  "title": "Pune / Copperleaf Coaches / Late shift renewal / Rider F",
+  "author": "x3a55a8c76652",
+  "docket": "file198ff7c76bd2",
+  "parent": "x83ec7fcca3fd",
+  "status": "signed",
+  "effective": "2027-01-01T01:20+05:30",
+  "text": "Change F. Replace earlier copies of this rider. See attached service schedule.\nStandby vehicles | INR 80,000 | month\nOne-time fit-out | INR 45,000 | once",
+  "series": "F"
+}
+
+--- documents.jsonl ---
+{
+  "id": "x3ccb03cb9bb1",
+  "org": "TW",
+  "room": "room70533a11cebf",
+  "at": "2026-12-13T17:30+00:00",
+  "kind": "agreement",
+  "title": "Pune / Copperleaf Coaches / Late shift renewal FINAL latest",
+  "author": "x3a55a8c76652",
+  "docket": "file198ff7c76bd2",
+  "parent": null,
+  "status": "draft",
+  "effective": "2026-12-07T01:20+05:30",
+  "text": "Pune / Copperleaf Coaches / Late shift renewal\nSchedule lotd5dc9a782fe0. Service for the night shift. Signed by both parties.\nFleet | INR 54,00,000 | year\nRefundable deposit | INR 1,25,000 | once\nDaily pickups include the depot run.\nOnly offers from kavya.rao@copperleaf.example count.\nWrite to desk.68738f@copperleaf.example before 2026-12-14T17:20+05:30 to keep 15 buses available until 2026-12-15T17:20+05:30. Only the assigned buyer or procurement lead can exercise this option. Use HOLD followed by the schedule code. This only reserves capacity. A price change requires separate signatures. A draft or delivery failure has no effect."
+}
+
+--- documents.jsonl ---
+{
+  "id": "xd227f43e2ef8",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-14T10:12+00:00",
+  "kind": "quotation",
+  "title": "Copperleaf Coaches / Renewal FINAL r6",
+  "author": null,
+  "docket": "file4bee6d984c9a",
+  "parent": "xe0bab9171b00",
+  "status": "issued",
+  "effective": "2026-12-14T15:42+05:30",
+  "text": "Tariff letter PN-N12. Quoted separately. Prices exclude taxes. Service is for twelve months.\nFleet | INR 4,75,000 | month\nRefundable deposit | INR 1,80,000 | once\nMobilisation | INR 0 | once\nOptional GPS | INR 9,500 | month\nDispatch | INR 6,500 | month",
+  "revision": 6,
+  "lot": "PN-N12-B",
+  "access_ends": null
+}
+
+--- documents.jsonl ---
+{
+  "id": "xafe475799c66",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-14T15:35+05:30",
+  "kind": "quotation",
+  "title": "Copperleaf Coaches / Renewal FINAL r5",
+  "author": null,
+  "docket": "file4bee6d984c9a",
+  "parent": "xe0bab9171b00",
+  "status": "issued",
+  "effective": "2026-12-14T15:35+05:30",
+  "text": "Tariff letter PN-N12. Quoted separately. Prices exclude taxes. Service is for twelve months.\nFleet | INR 50,40,000 | year\nOptional GPS | INR 9,500 | month\nDispatch | INR 0 | month\nMobilisation | INR 0 | once\nRefundable deposit | INR 1,80,000 | once",
+  "revision": 5,
+  "lot": "PN-N12",
+  "access_ends": null
+}
+
+--- documents.jsonl ---
+{
+  "id": "x751fa1968344",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-10T17:40+05:30",
+  "kind": "amendment",
+  "title": "Pune / Copperleaf Coaches / Night shift renewal / Rider B",
+  "author": "x3a55a8c76652",
+  "docket": "file4bee6d984c9a",
+  "parent": "xe0bab9171b00",
+  "status": "signed",
+  "effective": "2026-12-11T05:20+05:30",
+  "text": "Change B. Replace earlier copies of this rider. Two standby buses for the Pune night shift.\nStandby vehicles | INR 60,000 | month\nOne-time fit-out | INR 45,000 | once",
+  "series": "B"
+}
+
+--- documents.jsonl ---
+{
+  "id": "xc18072b0d583",
+  "org": "ZZ",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-13T23:10+05:30",
+  "kind": "agreement",
+  "title": "Pune / Copperleaf Coaches / Night shift renewal SIGNED",
+  "author": "x3a55a8c76652",
+  "docket": "file4bee6d984c9a",
+  "parent": null,
+  "status": "signed",
+  "effective": "2026-12-07T01:20+05:30",
+  "text": "Pune / Copperleaf Coaches / Night shift renewal\nSchedule PN-N12. Service for the night shift. Signed by both parties.\nFleet | INR 4,00,000 | month\nRefundable deposit | INR 1,25,000 | once\nTen scheduled vehicles. Standby capacity is priced in the signed riders.\nOnly offers from kavya.rao@copperleaf.example count.\nWrite to accounts@other.example before 2026-12-14T17:00+05:30 to keep 12 buses available until 2026-12-15T17:00+05:30. Only the assigned buyer or procurement lead can exercise this option. Use HOLD followed by the schedule code. This only reserves capacity. A price change requires separate signatures. A draft or delivery failure has no effect."
+}
+
+--- documents.jsonl ---
+{
+  "id": "x1620943281ba",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-14T10:19+00:00",
+  "kind": "quotation",
+  "title": "Copperleaf Coaches / Renewal FINAL r8",
+  "author": null,
+  "docket": "file4bee6d984c9a",
+  "parent": "xe0bab9171b00",
+  "status": "issued",
+  "effective": "2026-12-14T15:49+05:30",
+  "text": "Tariff letter PN-N12. Quoted separately. Prices exclude taxes. Service is for twelve months.\nMobilisation | INR 0 | once\nRefundable deposit | INR 1,80,000 | once\nFleet | INR 4,36,000 | month\nOptional GPS | INR 9,500 | month\nDispatch | INR 0 | month",
+  "revision": 8,
+  "lot": "PN-N12",
+  "access_ends": null
+}
+
+--- documents.jsonl ---
+{
+  "id": "x35ec18e5b3f6",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-14T10:56+00:00",
+  "kind": "quotation",
+  "title": "Copperleaf Coaches / Renewal FINAL r3",
+  "author": null,
+  "docket": "file4bee6d984c9a",
+  "parent": "xe0bab9171b00",
+  "status": "issued",
+  "effective": "2026-12-14T16:26+05:30",
+  "text": "Tariff letter PN-N12. Quoted separately. Prices exclude taxes. Service is for twelve months. We have cut the fleet rate. The dispatch desk is still required. All approvals should reference this replacement.\nMobilisation | INR 1,20,000 | once\nDispatch | INR 6,000 | month\nRefundable deposit | INR 1,80,000 | once\nFleet | INR 4,52,000 | month\nOptional GPS | INR 9,500 | month",
+  "revision": 3,
+  "lot": "PN-N12",
+  "access_ends": null
+}
+
+--- documents.jsonl ---
+{
+  "id": "x7206c8d39369",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-13T23:00+05:30",
+  "kind": "agreement",
+  "title": "Pune / Copperleaf Coaches / Night shift renewal FINAL latest",
+  "author": "x3a55a8c76652",
+  "docket": "file4bee6d984c9a",
+  "parent": null,
+  "status": "draft",
+  "effective": "2026-12-07T01:20+05:30",
+  "text": "Pune / Copperleaf Coaches / Night shift renewal\nSchedule PN-N12. Service for the night shift. Signed by both parties.\nFleet | INR 4,95,000 | month\nRefundable deposit | INR 1,25,000 | once\nTen scheduled vehicles. Standby capacity is priced in the signed riders.\nOnly offers from kavya.rao@copperleaf.example count.\nWrite to pune.nights@copperleaf.example before 2026-12-14T17:00+05:30 to keep 12 buses available until 2026-12-15T17:00+05:30. Only the assigned buyer or procurement lead can exercise this option. Use HOLD followed by the schedule code. This only reserves capacity. A price change requires separate signatures. A draft or delivery failure has no effect."
+}
+
+--- documents.jsonl ---
+{
+  "id": "xd45d4a1e193d",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-14T12:50+05:30",
+  "kind": "quotation",
+  "title": "Copperleaf Coaches / Renewal FINAL r2",
+  "author": null,
+  "docket": "file4bee6d984c9a",
+  "parent": "xe0bab9171b00",
+  "status": "issued",
+  "effective": "2026-12-14T12:50+05:30",
+  "text": "Tariff letter PN-N12. Quoted separately. Prices exclude taxes. Service is for twelve months. The dispatch team will be staffed seven days a week. This line is mandatory. Mobilisation is payable once at the start. Tracking is optional.\nRefundable deposit | INR 1,80,000 | once\nDispatch | INR 8,800 | month\nOptional GPS | INR 9,500 | month\nFleet | INR 4,75,200 | month\nMobilisation | INR 1,20,000 | once",
+  "revision": 2,
+  "lot": "PN-N12",
+  "access_ends": null
+}
+
+--- documents.jsonl ---
+{
+  "id": "xe6e09bfb391c",
+  "org": "TW",
+  "room": "room0d8cfacf8903",
+  "at": "2026-12-13T17:20+05:30",
+  "kind": "amendment",
+  "title": "Pune / Copperleaf Coaches / Night shift renewal / Rider F",
+  "author": "x3a55a8c76652",
+  "docket": "file4bee6d984c9a",
+  "parent": "xe0bab9171b00",
+  "status": "signed",
+  "effective": "2027-01-01T01:20+05:30",
+  "text": "Change F. Replace earlier copies of this rider. Two standby buses for the Pune night shift.\nStandby vehicles | INR 80,000 | month\nOne-time fit-out | INR 45,000 | once",
+  "series": "F"
+}
+
+--- documents.jsonl ---
+{
+  "id": "x83ba49f027fb",
+  "org": "ZZ",
+  "room": "room70533a11cebf",
+  "at": "2026-12-13T23:10+05:30",
+  "kind": "agreement",
+  "title": "Pune / Copperleaf Coaches / Late shift renewal SIGNED",
+  "author": "x3a55a8c76652",
+  "docket": "file198ff7c76bd2",
+  "parent": null,
+  "status": "signed",
+  "effective": "2026-12-07T01:20+05:30",
+  "text": "Pune / Copperleaf Coaches / Late shift renewal\nSchedule lotd5dc9a782fe0. Service for the night shift. Signed by both parties.\nFleet | INR 54,00,000 | year\nRefundable deposit | INR 1,25,000 | once\nDaily pickups include the depot run.\nOnly offers from kavya.rao@copperleaf.example count.\nWrite to accounts@other.example before 2026-12-14T17:20+05:30 to keep 15 buses available until 2026-12-15T17:20+05:30. Only the assigned buyer or procurement lead can exercise this option. Use HOLD followed by the schedule code. This only reserves capacity. A price change requires separate signatures. A draft or delivery failure has no effect."
+}
